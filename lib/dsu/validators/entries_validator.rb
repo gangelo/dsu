@@ -17,7 +17,7 @@ module Dsu
           return
         end
 
-        return if validate_entry_types record
+        return if invalid_entry_types? record
 
         validate_unique_entry record
         validate_entries record
@@ -25,7 +25,7 @@ module Dsu
 
       private
 
-      def validate_entry_types(record)
+      def invalid_entry_types?(record)
         record.entries.each do |entry|
           next if entry.is_a? Dsu::Models::Entry
 
@@ -40,7 +40,7 @@ module Dsu
       def validate_unique_entry(record)
         return unless record.entries.is_a? Array
 
-        entry_objects = record.entries.select { |entry| entry.is_a?(Dsu::Models::Entry) }
+        entry_objects = record.entries.grep(Dsu::Models::Entry)
 
         descriptions = entry_objects.map(&:description)
         return if descriptions.uniq.length == descriptions.length

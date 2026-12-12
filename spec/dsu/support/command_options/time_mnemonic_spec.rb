@@ -6,7 +6,7 @@ RSpec.shared_examples 'the correct time is returned' do
   end
 end
 
-# rubocop:disable RSpec/NestedGroups
+# rubocop:disable-next RSpec/NestedGroups
 RSpec.describe Dsu::Support::CommandOptions::TimeMnemonic do
   subject(:time_from_mnemonic) do
     described_class.time_from_mnemonic!(command_option: command_option, relative_time: relative_time)
@@ -244,4 +244,3 @@ RSpec.describe Dsu::Support::CommandOptions::TimeMnemonic do
     end
   end
 end
-# rubocop:enable RSpec/NestedGroups

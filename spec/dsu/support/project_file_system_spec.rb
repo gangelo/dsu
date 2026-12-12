@@ -27,7 +27,14 @@ RSpec.describe Dsu::Support::ProjectFileSystem do
     end
 
     context 'when the current project file does not exist' do
-      it 'does something'
+      before do
+        File.delete(Dsu::Support::Fileable.current_project_file)
+      end
+
+      it 'reports the missing file without creating a replacement' do
+        expect { project_file_system.class.current_project_name }.to raise_error(/does not exist/)
+        expect(File.exist?(Dsu::Support::Fileable.current_project_file)).to be false
+      end
     end
   end
 

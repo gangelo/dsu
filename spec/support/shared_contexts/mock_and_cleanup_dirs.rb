@@ -32,12 +32,11 @@ RSpec.shared_context 'when dir mock and cleanup is needed' do
   end
 
   after do
-    # Clean up the files and directories created within the temporary directory.
-    FileUtils.rm_rf(File.join(temp_folder, 'dsu'))
-    FileUtils.rm_rf(File.join(temp_folder, '.dsu'))
+    temp_file.close!
+    FileUtils.remove_entry_secure(temp_folder)
   end
 
-  let(:temp_folder) { Dir.tmpdir }
+  let(:temp_folder) { Dir.mktmpdir('dsu-spec-', ENV.fetch('DSU_TEST_TMPDIR', Dir.tmpdir)) }
   let(:temp_file) { Tempfile.new('dsu', temp_folder) }
 end
 

@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require 'bundler'
 require 'thor'
 require_relative 'command_services/add_entry_service'
 require_relative 'models/color_theme'

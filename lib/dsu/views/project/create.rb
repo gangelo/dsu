@@ -21,7 +21,7 @@ module Dsu
           return display_project_errors if presenter.project_errors?
           return display_project_already_exists if presenter.project_already_exists?
 
-          response = display_project_create_prompt
+          response = project_create_confirmed?
           if presenter.respond response: response
             display_project_created_message
           else
@@ -45,14 +45,16 @@ module Dsu
           puts apply_theme(message, theme_color: color_theme.info)
         end
 
-        def display_project_create_prompt
+        def project_create_confirmed?
+          prompt_options = create_prompt_options
           response = ask_while(prompt_with_options(prompt: create_prompt,
-            options: create_prompt_options), options: options) do |input|
-            message = I18n.t('information.input.try_again', options: create_prompt_options.join(','))
-            puts apply_theme(message, theme_color: color_theme.info) unless create_prompt_options.include?(input)
-            create_prompt_options.include?(input)
+            options: prompt_options), options: options) do |input|
+            valid_response = prompt_options.include?(input)
+            message = I18n.t('information.input.try_again', options: prompt_options.join(','))
+            puts apply_theme(message, theme_color: color_theme.info) unless valid_response
+            valid_response
           end
-          response == create_prompt_options.first
+          response == prompt_options.first
         end
 
         def display_project_created_message

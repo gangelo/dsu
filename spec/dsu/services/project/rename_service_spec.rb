@@ -58,6 +58,25 @@ RSpec.describe Dsu::Services::Project::RenameService do
       it_behaves_like 'an error is raised'
     end
 
+    context 'when the new description is invalid' do
+      before do
+        from_project.save!
+        from_project.default!
+        from_project.use!
+      end
+
+      let(:to_project) { build(:project, project_name: 'Renamed', description: 'x' * 65) }
+
+      it 'preserves the source data and selected projects' do
+        original_data = File.binread(from_project.project_file)
+
+        expect { rename_service }.to raise_error(ActiveModel::ValidationError, /Description is too long/)
+        expect(File.binread(from_project.project_file)).to eq(original_data)
+        expect([from_project.current_project?, from_project.default_project?]).to eq([true, true])
+        expect(Dir.exist?(to_project.project_folder)).to be false
+      end
+    end
+
     context 'when the "from project" is the default project' do
       before do
         from_project.save!

@@ -40,7 +40,7 @@ RSpec.describe Dsu::Validators::ColorThemeValidator do
 
     let(:expected_errors) do
       [
-        /:background key value 'bad' in theme color Hash {:color=>:default, :mode=>:default, :background=>"bad"} is not a valid color/
+        /:background key value 'bad' in theme color Hash #{Regexp.escape({ color: :default, mode: :default, background: 'bad' }.inspect)} is not a valid color/
       ]
     end
 
@@ -89,7 +89,7 @@ RSpec.describe Dsu::Validators::ColorThemeValidator do
     end
     let(:expected_errors) do
       [
-        /:color key value :foo in theme color Hash {:color=>:foo, :mode=>:bold, :background=>:default} is not a valid color/
+        /:color key value :foo in theme color Hash #{Regexp.escape({ color: :foo, mode: :bold, background: :default }.inspect)} is not a valid color/
       ]
     end
 
@@ -104,7 +104,7 @@ RSpec.describe Dsu::Validators::ColorThemeValidator do
     end
     let(:expected_errors) do
       [
-        /:mode key value :foo in theme color Hash {:color=>:red, :mode=>:foo, :background=>:default} is not a valid mode value/
+        /:mode key value :foo in theme color Hash #{Regexp.escape({ color: :red, mode: :foo, background: :default }.inspect)} is not a valid mode value/
       ]
     end
 
@@ -119,7 +119,7 @@ RSpec.describe Dsu::Validators::ColorThemeValidator do
     end
     let(:expected_errors) do
       [
-        /:background key value :foo in theme color Hash {:color=>:red, :mode=>:bold, :background=>:foo} is not a valid color/
+        /:background key value :foo in theme color Hash #{Regexp.escape({ color: :red, mode: :bold, background: :foo }.inspect)} is not a valid color/
       ]
     end
 

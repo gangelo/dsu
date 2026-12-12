@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable RSpec/MultipleMemoizedHelpers
+# rubocop:disable-next RSpec/MultipleMemoizedHelpers
 RSpec.describe Dsu::Views::Project::RenameByNumber do
   subject(:rename_view) do
     described_class.new(presenter: presenter, options: options)
@@ -43,4 +43,3 @@ RSpec.describe Dsu::Views::Project::RenameByNumber do
   it_behaves_like 'the error is displayed when an error is raised'
   it_behaves_like 'the project entry groups are moved to the new project'
 end
-# rubocop:enable RSpec/MultipleMemoizedHelpers

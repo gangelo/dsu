@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable RSpec/NestedGroups
+# rubocop:disable-next RSpec/NestedGroups
 RSpec.describe Dsu::Support::CommandOptions::DsuTimes do
   subject(:from_to_time) { described_class }
 
@@ -137,4 +137,3 @@ RSpec.describe Dsu::Support::CommandOptions::DsuTimes do
     end
   end
 end
-# rubocop:enable RSpec/NestedGroups

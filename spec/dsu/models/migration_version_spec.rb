@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Style/NumericLiterals
+# rubocop:disable-next Style/NumericLiterals
 RSpec.describe Dsu::Models::MigrationVersion do
   describe '#initialize' do
     subject(:migration_version) { build(:migration_version) }
@@ -54,4 +54,3 @@ RSpec.describe Dsu::Models::MigrationVersion do
     end
   end
 end
-# rubocop:enable Style/NumericLiterals

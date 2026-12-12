@@ -2,7 +2,7 @@
 
 require 'colorize'
 
-# rubocop:disable Layout/LineLength
+# rubocop:disable-next Layout/LineLength
 module Dsu
   module Validators
     class ColorThemeValidator < ActiveModel::Validator
@@ -14,7 +14,7 @@ module Dsu
         default_theme_colors.each_key do |theme_color_key|
           theme_colors_hash = record.public_send(theme_color_key)
 
-          next unless validate_theme_color_type!(record, theme_color_key, theme_colors_hash)
+          next unless theme_color_type_valid?(record, theme_color_key, theme_colors_hash)
 
           if theme_colors_hash.empty?
             record.errors.add(:base, ":#{theme_color_key} colors Hash is empty")
@@ -35,7 +35,7 @@ module Dsu
         @modes ||= String.modes
       end
 
-      def validate_theme_color_type!(record, theme_color_key, theme_colors_hash)
+      def theme_color_type_valid?(record, theme_color_key, theme_colors_hash)
         return true if theme_colors_hash.is_a?(Hash)
 
         record.errors.add(:base, ":#{theme_color_key} value is the wrong object type. " \
@@ -71,4 +71,3 @@ module Dsu
     end
   end
 end
-# rubocop:enable Layout/LineLength

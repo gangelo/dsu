@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable RSpec/MultipleMemoizedHelpers
+# rubocop:disable-next RSpec/MultipleMemoizedHelpers
 RSpec.describe Dsu::Services::EntryGroup::ImporterService do
   subject(:service) { described_class.new(import_projects: import_projects, options: options) }
 
@@ -281,4 +281,3 @@ RSpec.describe Dsu::Services::EntryGroup::ImporterService do
     end
   end
 end
-# rubocop:enable RSpec/MultipleMemoizedHelpers

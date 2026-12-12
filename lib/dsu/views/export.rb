@@ -19,7 +19,7 @@ module Dsu
       def render
         return display_nothing_to_export_message if presenter.nothing_to_export?
 
-        response = display_export_prompt
+        response = export_confirmed?
         if presenter.respond response: response
           display_exported_message
           display_exported_to_message(file_path: presenter.export_file_path)
@@ -39,14 +39,16 @@ module Dsu
         presenter.project_name
       end
 
-      def display_export_prompt
+      def export_confirmed?
+        prompt_options = export_prompt_options
         response = ask_while(prompt_with_options(prompt: export_prompt,
-          options: export_prompt_options), options: options) do |input|
-          message = I18n.t('information.input.try_again', options: export_prompt_options.join(','))
-          puts apply_theme(message, theme_color: color_theme.info) unless export_prompt_options.include?(input)
-          export_prompt_options.include?(input)
+          options: prompt_options), options: options) do |input|
+          valid_response = prompt_options.include?(input)
+          message = I18n.t('information.input.try_again', options: prompt_options.join(','))
+          puts apply_theme(message, theme_color: color_theme.info) unless valid_response
+          valid_response
         end
-        response == export_prompt_options.first
+        response == prompt_options.first
       end
 
       def display_cancelled_message

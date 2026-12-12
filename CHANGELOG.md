@@ -2,6 +2,40 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.0.0] - Unreleased
+
+### Breaking changes
+
+- Require CRuby 3.3, 3.4, or 4.0; use Ruby 4.0.10 for local development.
+- Require patched Active Model/Active Support 8.x (minimum 8.1.4.1), Thor 1.5,
+  and thor_nested_subcommand 2.x.
+- Reject project names containing path separators or a drive separator, and the
+  names consisting only of dots or spaces, before filesystem operations.
+- Require explicit `DSU_ENV=development` to load `.env.development`.
+
+### Fixes
+
+- Validate a renamed project's destination before moving its data, preserving
+  the source and current/default selections when validation fails.
+- Preserve stdout/stderr and the intended ArgumentError when a redirector is
+  called without a block; retain restoration for failed and nested blocks.
+- Declare CSV, JSON, and I18n runtime dependencies and remove an unused runtime
+  Bundler requirement so isolated installations work on Ruby 4.
+
+### Maintenance
+
+- Refresh development dependencies and the lockfile, addressing the outdated
+  dependency versions reported by Dependabot.
+- Test all three supported Ruby series on Linux, macOS, and Windows with locked
+  dependencies; run dependency, documentation, and package checks in CI.
+- Remove SimpleCov and isolate test storage per example; set test mode before
+  application loading to avoid production migrations during tests.
+- Use Ruby-independent Hash inspections in validation assertions, cover previously
+  pending missing-file behavior, and apply current lint conventions.
+- Restrict the gem package to public code, documentation, executable, locale, and
+  migration seed files; stop tracking local environment and backup files.
+- Keep the existing data schema and migrations unchanged (`20240210161248`).
+
 ## [3.0.5] - 2024-09-08
 
 ### Changes

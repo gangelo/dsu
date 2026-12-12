@@ -51,6 +51,8 @@ module Dsu
         def validate!
           validate_from_project_name!
           validate_to_project_name!
+          Models::Project.new(project_name: to_project_name,
+            description: to_project_description, options: options).validate!
         end
 
         def validate_from_project_name!

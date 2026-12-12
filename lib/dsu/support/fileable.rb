@@ -111,7 +111,11 @@ module Dsu
 
       # Returns the path of the project with the given name.
       def project_folder_for(project_name:)
-        raise I18n.t('errors.project_name_invalid', project_name: '{{blank}}') if project_name.blank?
+        valid_name = project_name.is_a?(String) && project_name.present? &&
+                     !project_name.match?(/\A[. ]+\z/) && !project_name.match?(%r{[\\/:]})
+        unless valid_name
+          raise I18n.t('errors.project_name_invalid', project_name: project_name.presence || '{{blank}}')
+        end
 
         File.join(projects_folder, project_name)
       end
