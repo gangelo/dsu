@@ -15,6 +15,20 @@ RSpec.describe Dsu::Support::Fileable do
     end
   end
 
+  describe '.project_folder_for' do
+    ['.', '..', '. ', '.. ', '../outside', 'nested/name', 'nested\\name', 'C:outside'].each do |name|
+      it "rejects unsafe project path #{name.inspect}" do
+        expect { described_class.project_folder_for(project_name: name) }.to raise_error(I18n.t('errors.project_name_invalid', project_name: name))
+      end
+    end
+
+    it 'keeps ordinary project names beneath the projects folder' do
+      expect(described_class.project_folder_for(project_name: 'Daily work')).to eq(
+        File.join(described_class.projects_folder, 'Daily work')
+      )
+    end
+  end
+
   describe 'class methods' do
     describe '.root_folder' do
       it 'returns the users home folder' do

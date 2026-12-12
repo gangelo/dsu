@@ -3,7 +3,7 @@
 
 require 'bundler/setup'
 
-if File.exist?('.env.development')
+if ENV['DSU_ENV'] == 'development' && File.exist?('.env.development')
   # This loads our development environment when running dev.
   require 'dotenv'
   Dotenv.load('.env.development')

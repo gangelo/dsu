@@ -25,7 +25,7 @@ module Dsu
           return display_new_project_already_exists if presenter.new_project_already_exists?
           return display_new_project_errors if presenter.new_project_errors.any?
 
-          response = display_project_rename_prompt
+          response = project_rename_confirmed?
           if presenter.respond response: response
             display_renamed_project_message
           else
@@ -40,14 +40,16 @@ module Dsu
 
         attr_reader :color_theme, :options
 
-        def display_project_rename_prompt
+        def project_rename_confirmed?
+          prompt_options = rename_prompt_options
           response = ask_while(prompt_with_options(prompt: rename_prompt,
-            options: rename_prompt_options), options: options) do |input|
-            message = I18n.t('information.input.try_again', options: rename_prompt_options.join(','))
-            puts apply_theme(message, theme_color: color_theme.info) unless rename_prompt_options.include?(input)
-            rename_prompt_options.include?(input)
+            options: prompt_options), options: options) do |input|
+            valid_response = prompt_options.include?(input)
+            message = I18n.t('information.input.try_again', options: prompt_options.join(','))
+            puts apply_theme(message, theme_color: color_theme.info) unless valid_response
+            valid_response
           end
-          response == rename_prompt_options.first
+          response == prompt_options.first
         end
 
         def display_rename_project_cancelled_message

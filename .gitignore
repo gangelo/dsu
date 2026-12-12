@@ -30,3 +30,14 @@ migration_version.yml
 
 .DS_Store
 current_project.bak
+
+# Local development instructions, editor settings, and backups
+/.idea/
+/.agents/
+/.codex/
+/.claude/
+AGENTS.md
+CLAUDE.md
+/docs/ai/
+.env
+project.bak

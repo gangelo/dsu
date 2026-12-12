@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable RSpec/NestedGroups
+# rubocop:disable-next RSpec/NestedGroups
 RSpec.describe Dsu::Migration::BaseService, type: :migration do
   subject(:base_service) { described_class.new(options: options) }
 
@@ -141,4 +141,3 @@ RSpec.describe Dsu::Migration::BaseService, type: :migration do
     end
   end
 end
-# rubocop:enable RSpec/NestedGroups

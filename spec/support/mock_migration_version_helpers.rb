@@ -16,11 +16,6 @@ module MockMigrationVersionHepers
     expected_files = dsu_folder_contents(expected)
     actual_files = dsu_folder_contents(actual)
 
-    puts "\ndsu_folder_contents(expected)->\n#{expected_files.join("\n")}"
-    puts "\n\ndsu_folder_contents(actual)->\n#{actual_files.join("\n")}"
-    puts "\n\nKnown deleted actual files->\n#{known_deleted_files.join("\n")}"
-    puts "\n\nKnown added expeccted files->\n#{known_added_files.join("\n")}"
-
     expected_files -= known_deleted_files
     actual_files -= known_added_files
 
@@ -29,7 +24,7 @@ module MockMigrationVersionHepers
     expected_files.each_with_index do |expected_file, index|
       next if File.directory?(File.join(expected, expected_file))
 
-      return false unless display_no_match_if(
+      return false unless files_match?(
         expected_file: File.join(expected, expected_file),
         actual_file: File.join(actual, actual_files[index])
       )
@@ -39,12 +34,6 @@ module MockMigrationVersionHepers
   end
 
   private
-
-  def display_no_match_if(expected_file:, actual_file:)
-    files_match?(expected_file: expected_file, actual_file: actual_file).tap do |match|
-      puts "\nExpected file -> #{expected_file}\nActual file -> #{actual_file}\nMatch? -> #{match}"
-    end
-  end
 
   def files_match?(expected_file:, actual_file:)
     json_files_match?(expected_file: expected_file, actual_file: actual_file)

@@ -25,7 +25,7 @@ module Dsu
           return display_project_already_current_project if presenter.already_current_project?
           return display_project_errors if presenter.project_errors.any?
 
-          response = display_project_use_prompt
+          response = project_use_confirmed?
           if presenter.respond response: response
             display_using_project_message
           else
@@ -40,14 +40,16 @@ module Dsu
 
         attr_reader :color_theme, :options
 
-        def display_project_use_prompt
+        def project_use_confirmed?
+          prompt_options = use_prompt_options
           response = ask_while(prompt_with_options(prompt: use_prompt,
-            options: use_prompt_options), options: options) do |input|
-            message = I18n.t('information.input.try_again', options: use_prompt_options.join(','))
-            puts apply_theme(message, theme_color: color_theme.info) unless use_prompt_options.include?(input)
-            use_prompt_options.include?(input)
+            options: prompt_options), options: options) do |input|
+            valid_response = prompt_options.include?(input)
+            message = I18n.t('information.input.try_again', options: prompt_options.join(','))
+            puts apply_theme(message, theme_color: color_theme.info) unless valid_response
+            valid_response
           end
-          response == use_prompt_options.first
+          response == prompt_options.first
         end
 
         def display_use_project_cancelled_message

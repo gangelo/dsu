@@ -20,10 +20,10 @@ module Dsu
         return display_import_file_not_exist_message unless presenter.import_file_path_exist?
         return display_nothing_to_import_message if presenter.nothing_to_import?
 
-        response = display_import_prompt
+        response = import_confirmed?
         return display_cancelled_message unless response
 
-        response = display_project_override_prompt if presenter.overriding_project?
+        response = project_override_confirmed? if presenter.overriding_project?
         return display_cancelled_message unless response
 
         display_import_messages presenter.respond
@@ -37,24 +37,28 @@ module Dsu
 
       attr_reader :presenter, :color_theme, :options
 
-      def display_import_prompt
+      def import_confirmed?
+        prompt_options = import_prompt_options
         response = ask_while(prompt_with_options(prompt: import_prompt,
-          options: import_prompt_options), options: options) do |input|
-          message = I18n.t('information.input.try_again', options: import_prompt_options.join(','))
-          puts apply_theme(message, theme_color: color_theme.info) unless import_prompt_options.include?(input)
-          import_prompt_options.include?(input)
+          options: prompt_options), options: options) do |input|
+          valid_response = prompt_options.include?(input)
+          message = I18n.t('information.input.try_again', options: prompt_options.join(','))
+          puts apply_theme(message, theme_color: color_theme.info) unless valid_response
+          valid_response
         end
-        response == import_prompt_options.first
+        response == prompt_options.first
       end
 
-      def display_project_override_prompt
+      def project_override_confirmed?
+        prompt_options = import_prompt_options
         response = ask_while(prompt_with_options(prompt: project_override_prompt,
-          options: import_prompt_options), options: options) do |input|
-          message = I18n.t('information.input.try_again', options: import_prompt_options.join(','))
-          puts apply_theme(message, theme_color: color_theme.info) unless import_prompt_options.include?(input)
-          import_prompt_options.include?(input)
+          options: prompt_options), options: options) do |input|
+          valid_response = prompt_options.include?(input)
+          message = I18n.t('information.input.try_again', options: prompt_options.join(','))
+          puts apply_theme(message, theme_color: color_theme.info) unless valid_response
+          valid_response
         end
-        response == import_prompt_options.first
+        response == prompt_options.first
       end
 
       def display_cancelled_message
