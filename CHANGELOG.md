@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [4.0.0] - Unreleased
+## [4.0.0] - 2026-12-12
 
 ### Breaking changes
 
@@ -36,6 +36,13 @@ All notable changes to this project will be documented in this file.
 - Restrict the gem package to public code, documentation, executable, locale, and
   migration seed files; stop tracking local environment and backup files.
 - Keep the existing data schema and migrations unchanged (`20240210161248`).
+
+### Release
+
+- Published on [RubyGems](https://rubygems.org/gems/dsu/versions/4.0.0).
+- Annotated tag: [v4.0.0](https://github.com/gangelo/dsu/tree/v4.0.0).
+- Release commit: [0c74baa4e1769b865ea5b2d6d9db905c5b718342](https://github.com/gangelo/dsu/commit/0c74baa4e1769b865ea5b2d6d9db905c5b718342).
+- Package SHA-256: `8ec85505c809dfad594d2454bc3ad969128d40d903df83c1e95555b2d7f6ad60`.
 
 ## [3.0.5] - 2024-09-08
 
