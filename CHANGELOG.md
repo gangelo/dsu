@@ -27,7 +27,8 @@ All notable changes to this project will be documented in this file.
 - Refresh development dependencies and the lockfile, addressing the outdated
   dependency versions reported by Dependabot.
 - Test all three supported Ruby series on Linux, macOS, and Windows with locked
-  dependencies; run dependency, documentation, and package checks in CI.
+  dependencies; use a portable US Eastern timezone and verify winter/summer
+  offsets before the suite; run dependency, documentation, and package checks.
 - Remove SimpleCov and isolate test storage per example; set test mode before
   application loading to avoid production migrations during tests.
 - Use Ruby-independent Hash inspections in validation assertions, cover previously

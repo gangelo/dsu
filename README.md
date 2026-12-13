@@ -82,6 +82,12 @@ bundle exec bundle-audit check --update
 bundle exec yard doc --no-output --no-save
 ```
 
+The suite expects US Eastern local time to match its Active Support time zone.
+Set `TZ=EST5EDT` in the test process environment; this POSIX value works with
+native Windows Ruby as well as Linux and macOS. CI sets it and checks winter
+and summer UTC offsets before running the suite. `America/New_York` is also
+supported on Linux/macOS, but is not a portable native Windows `TZ` value.
+
 The test helper selects test mode before loading application code, preventing
 production migrations. Each example gets its own temporary directory, which is
 removed afterward. Set `DSU_TEST_TMPDIR` to an existing directory to choose the
