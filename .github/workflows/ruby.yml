@@ -12,7 +12,8 @@ permissions:
 jobs:
   test:
     env:
-      TZ: America/New_York
+      # Native Windows Ruby requires POSIX TZ syntax.
+      TZ: EST5EDT
       DSU_ENV: test
     runs-on: ${{ matrix.os }}
     strategy:
@@ -28,6 +29,11 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
+      - name: Verify test timezone
+        run: >-
+          ruby -e 'offsets = [1, 7].map { |month| Time.local(2023, month, 15).utc_offset };
+          abort "Expected US Eastern winter/summer offsets, got #{offsets.inspect}"
+          unless offsets == [-18_000, -14_400]'
       - name: Run tests and lint
         run: bundle exec rake
       - name: Audit dependencies
